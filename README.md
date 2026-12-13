@@ -522,3 +522,11 @@ MIT. See [LICENSE](LICENSE).
 **Acknowledgments:** the [Model Context Protocol](https://modelcontextprotocol.io) by Anthropic;
 Microsoft's TOM, TMDL and PBIR documentation; and the Power BI community, for insights on the
 PBIP format and semantic-model best practices.
+
+## Fork additions (ai-0o0-agents)
+
+This fork adds three things on top of upstream v3.9.0. The upstream docs above are unchanged.
+
+- **Agent instructions — [docs/AGENT_INSTRUCTIONS.md](docs/AGENT_INSTRUCTIONS.md).** The operating manual for the agent: the 5-stage pipeline (data → model → report → validate → publish), which tool to use when, and the hard safety rules.
+- **Ready-made prompts — [prompts/](prompts/).** Six prompt templates: `build-dashboard` (full pipeline), `ask-data` (question → DAX → answer), `add-visual`, `audit-model`, `explain-dax`, and `rebuild-arsenal` (the demo). See [prompts/README.md](prompts/README.md).
+- **Human-in-the-loop toggle — [docs/HITL.md](docs/HITL.md).** Approval before every write tool is ON by default and optional: set `POWERBI_MCP_HITL=false` in `.env` and restart the server to switch it off, `true` to switch it back on. Read-only mode (`POWERBI_MCP_READONLY=true`) overrides everything.
